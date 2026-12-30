@@ -1,4 +1,4 @@
-package model;
+package com.pft.model;
 
 public enum AccountType {
 
