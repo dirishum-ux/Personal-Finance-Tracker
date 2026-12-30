@@ -1,18 +1,40 @@
-package model;
+package com.pft.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class Income extends Transaction {
 
-    public FinancialAccount 1;
+    private FinancialAccount account;
+    private Category category;
 
-    public Category 1;
-
-    /**
-     * Default constructor
-     */
     public Income() {
+        super();
     }
 
-    public void getTransactionType() {
-        // TODO implement here
+    public Income(String transactionId, BigDecimal amount,
+                  LocalDate date, String description,
+                  FinancialAccount account, Category category) {
+
+        super(transactionId, amount, date, description);
+
+        this.account = account;
+        this.category = category;
+    }
+
+    public FinancialAccount getAccount() {
+        return account;
+    }
+
+    public void setAccount(FinancialAccount account) {
+        this.account = account;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }
