@@ -1,34 +1,41 @@
-package model;
+package com.pft.model;
 
 public class User {
 
-    private String  userId;
-
+    private String userId;
     private String username;
+    private String email;
 
-    private String  email;
-
-    public Transaction 0..*;
-
-    public Budget 0..*;
-
-    public FinancialAccount 0..*;
-
-    /**
-     * Default constructor
-     */
     public User() {
     }
 
-    public void addAccount() {
-        // TODO implement here
+    public User(String userId, String username, String email) {
+        this.userId = userId;
+        this.username = username;
+        this.email = email;
     }
 
-    public void removeAccount() {
-        // TODO implement here
+    public String getUserId() {
+        return userId;
     }
 
-    public void viewAccounts() {
-        // TODO implement here
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }
