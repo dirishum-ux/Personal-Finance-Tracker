@@ -1,26 +1,54 @@
-package repository;
+package com.pft.repository;
+
+import com.pft.model.FinancialAccount;
+import com.google.gson.reflect.TypeToken;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class AccountRepository {
 
-    /**
-     * Default constructor
-     */
-    public AccountRepository() {
+    private static final String FILE = "data/accounts.json";
+
+    public List<FinancialAccount> findAll() {
+
+        return JsonStorage.read(
+                FILE,
+                new TypeToken<List<FinancialAccount>>() {}.getType(),
+                new ArrayList<>()
+        );
     }
 
-    public void save() {
-        // TODO implement here
+    public FinancialAccount findById(String id) {
+
+        return findAll().stream()
+                .filter(a -> a.getAccountId().equals(id))
+                .findFirst()
+                .orElse(null);
     }
 
-    public void findById() {
-        // TODO implement here
+    public void save(FinancialAccount account) {
+
+        List<FinancialAccount> accounts = findAll();
+
+        accounts.removeIf(a ->
+                a.getAccountId().equals(account.getAccountId()));
+
+        accounts.add(account);
+
+        JsonStorage.write(FILE, accounts);
     }
 
-    public void findAll() {
-        // TODO implement here
+    public void saveAll(List<FinancialAccount> accounts) {
+        JsonStorage.write(FILE, accounts);
     }
 
-    public void update() {
-        // TODO implement here
+    public void delete(String id) {
+
+        List<FinancialAccount> accounts = findAll();
+
+        accounts.removeIf(a -> a.getAccountId().equals(id));
+
+        JsonStorage.write(FILE, accounts);
     }
 }
